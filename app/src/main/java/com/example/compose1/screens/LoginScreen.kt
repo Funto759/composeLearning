@@ -1,16 +1,13 @@
-package com.example.compose1
+package com.example.compose1.screens
 
-import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -19,9 +16,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -32,6 +27,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.example.compose1.HomePageScreen
+import com.example.compose1.R
+import com.example.compose1.model.LoginViewModel
 
 @Composable
 fun LoginScreen( padding : PaddingValues, navController: NavController){
@@ -84,7 +82,7 @@ fun LoginScreen( padding : PaddingValues, navController: NavController){
             if (email.isNullOrEmpty()){
                 Toast.makeText(context, "Please enter email", Toast.LENGTH_SHORT).show()
             }else {
-                navController.navigate(HomePage(email))
+                navController.navigate(HomePageScreen(email))
             }
         }) {
             Text("Login ")

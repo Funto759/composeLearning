@@ -1,4 +1,4 @@
-package com.example.compose1
+package com.example.compose1.data
 
 data class Person(
     val name: String,

@@ -39,6 +39,7 @@ import coil.compose.AsyncImage
 import com.example.compose1.data.Person
 import com.example.compose1.data.Weather
 import com.example.compose1.model.LoginViewModel
+import kotlinx.coroutines.delay
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -48,8 +49,11 @@ fun HomePage(navController: NavController, name : String, paddingValues: Padding
     val search by viewModel.search.collectAsState()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(key1 = Unit) {
-        viewModel.getWeatherDetails("Lagos")
+    LaunchedEffect(key1 = search) {
+        if (!search.isNullOrEmpty()) {
+            delay(1500L)
+            viewModel.getWeatherDetails(search)
+        }
     }
 
 
@@ -113,12 +117,12 @@ fun WeatherHome(data: Weather){
             ) {
                 Icon(Icons.Default.LocationOn, null)
 
+                Spacer(modifier = Modifier.width(5.dp))
+
                 Text(text = "${data.location.name}, ${data.location.country}",
                     fontSize = 30.sp,
                     color = Color.Gray,
                     textAlign = TextAlign.Center)
-
-                Spacer(modifier = Modifier.width(8.dp))
 
             }
 

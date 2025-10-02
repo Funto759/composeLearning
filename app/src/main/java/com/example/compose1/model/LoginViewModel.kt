@@ -9,10 +9,13 @@ import com.example.compose1.util.ResultWrapper
 import com.example.compose1.util.WeatherApiKey
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -32,6 +35,17 @@ val api : ApiState
     val search : StateFlow<String> = _search
 
 
+    init {
+        viewModelScope.launch {
+            search
+                .map { q -> q.ifEmpty { "Lagos" } }
+                .distinctUntilChanged()
+                .collect { q ->
+                    if (q == "Lagos")
+                    getWeatherDetails(q) }
+
+        }
+    }
 
     fun updateEmail(newEmail : String){
         _email.value = newEmail
